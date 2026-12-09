@@ -66,10 +66,14 @@ SIDOR = [
 ]
 # Helsidor med bara bilder, insprängda efter avsnitt nr (1 = omslaget). En bild fyller sidan, två bilder står sida vid sida.
 BILDSIDOR = {
-    4: [(["rum-fatolj", "rum-handfat"], ["50% 60%", "50% 50%"])],   # ett av rummen, efter Sedan 1943
-    6: [(["koket-anga", "skafferi"], ["50% 50%", "50% 50%"])],       # köket och skafferiet, efter I köket
-    9: [(["bastu"], ["50% 50%"])],                                   # bastun med utsikt, efter Genom årstiderna
-    10: [(["loftet-schack", "loftet-kaffe"], ["50% 50%", "50% 50%"])],  # loftet: schackbrädet och kaffet, efter Att vistas på fjället
+    4: [(["rum-fatolj", "rum-handfat"], ["50% 60%", "50% 50%"])],         # ett av rummen, efter Sedan 1943
+    5: [(["odlingen-blommor", "odlingen-dalen"], ["50% 50%", "50% 60%"])],   # odlingen i Ottsjö, efter Med rötterna i Ottsjö
+    6: [(["koket-anga", "skafferi"], ["50% 50%", "50% 50%"])],             # köket och skafferiet, efter I köket
+    7: [(["cocktail", "vin-ost"], ["50% 50%", "50% 45%"])],                # en cocktail och ett glas vin, efter När landskap möts
+    8: [(["mat-margben", "mat-panna"], ["50% 50%", "50% 50%"])],           # matlagning, efter Människorna
+    9: [(["bastu"], ["50% 50%"])],                                         # bastun med utsikt, efter Genom årstiderna
+    10: [(["loftet-schack", "loftet-kaffe"], ["50% 50%", "50% 50%"])],      # loftet: schackbrädet och kaffet, efter Att vistas på fjället
+    11: [(["frukost"], ["50% 50%"])],                                       # frukost vid fönstret, efter Utmärkelser
 }
 LOGGA = "../assets/img/hallfjallet-logo.png"
 
@@ -245,8 +249,8 @@ def gor_jpg(namn):
         return
     storlekar = sorted(ROT.glob(f"assets/img/{namn}-*.webp"), key=lambda p: Image.open(p).width)
     im = Image.open(storlekar[-1]).convert("RGB")
-    im.thumbnail((2400, 2400), Image.LANCZOS)
-    im.save(mal, quality=84, optimize=True, progressive=True)
+    im.thumbnail((2000, 2000), Image.LANCZOS)
+    im.save(mal, quality=80, optimize=True, progressive=True)
 
 
 JPG.mkdir(exist_ok=True)
