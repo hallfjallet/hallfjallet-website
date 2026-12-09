@@ -66,9 +66,10 @@ SIDOR = [
 ]
 # Helsidor med bara bilder, insprängda efter avsnitt nr (1 = omslaget). En bild fyller sidan, två bilder står sida vid sida.
 BILDSIDOR = {
-    4: [(["sitting-room"], ["50% 55%"])],                          # loftet med schackbrädet, efter Sedan 1943
-    6: [(["hero-vedugn", "hero-koksbord"], ["50% 50%", "50% 50%"])],  # köket, efter I köket
-    10: [(["meny-utsikt"], ["50% 50%"])],                          # utsikten genom fönstret, efter Att vistas på fjället
+    4: [(["rum-fatolj", "rum-handfat"], ["50% 60%", "50% 50%"])],   # ett av rummen, efter Sedan 1943
+    6: [(["koket-anga", "skafferi"], ["50% 50%", "50% 50%"])],       # köket och skafferiet, efter I köket
+    9: [(["bastu"], ["50% 50%"])],                                   # bastun med utsikt, efter Genom årstiderna
+    10: [(["loftet-schack", "loftet-kaffe"], ["50% 50%", "50% 50%"])],  # loftet: schackbrädet och kaffet, efter Att vistas på fjället
 }
 LOGGA = "../assets/img/hallfjallet-logo.png"
 
