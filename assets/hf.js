@@ -58,7 +58,7 @@
 
   /* ---------- Logga och meny: ljusa på mörka bilder ---------- */
   var huvud = document.querySelector('.huvud');
-  var ytor = [].slice.call(document.querySelectorAll('.hero, .bild, .uppslag-bild'));
+  var ytor = [].slice.call(document.querySelectorAll('.hero, .bild, .uppslag-bild, .nb-bild'));
   function farg() {
     if (!huvud) return;
     var y = huvud.getBoundingClientRect().top + 10, ljus = false;
@@ -182,39 +182,6 @@
       document.body.appendChild(skript);
     });
   });
-
-  /* ---------- Brevrutan: visas en gång för nya besökare på startsidan ---------- */
-  var ruta = document.querySelector('.brevruta');
-  if (ruta) (function () {
-    var NYCKEL = 'hf-brevruta';
-    function minns() { try { return localStorage.getItem(NYCKEL); } catch (e) { return '1'; } }
-    function spara() { try { localStorage.setItem(NYCKEL, '1'); } catch (e) {} }
-    if (minns() || /[?&]ingen-ruta/.test(location.search)) return;
-    var sektion = document.getElementById('newsletter'), visad = false, klar = false;
-    function syns(el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }
-    function visa() {
-      if (visad || klar || syns(sektion) || document.body.classList.contains('meny-oppen')) return;
-      visad = true; ruta.classList.add('synlig');
-    }
-    function gom(minnas) {
-      ruta.classList.remove('synlig'); klar = true;
-      if (minnas) spara();
-    }
-    // Först när besökaren har tittat en stund: halvvägs ner genom andra avsnittet, eller efter 25 sekunder och lite scroll
-    var start = Date.now();
-    function kolla() {
-      if (visad || klar) { if (visad && !klar && syns(sektion)) gom(false); return; }
-      var djup = window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      if (djup > .28 || (Date.now() - start > 25000 && window.scrollY > innerHeight * .6)) visa();
-    }
-    window.addEventListener('scroll', kolla, { passive: true });
-    setInterval(kolla, 5000);
-    ruta.querySelector('.brevruta-stang').addEventListener('click', function () { gom(true); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && visad && !klar) gom(true); });
-    ruta.querySelector('form').addEventListener('submit', function () { spara(); });
-    // Anmäld i kuvertet längre ner? Då behövs rutan inte heller.
-    if (sektion) { var f = sektion.querySelector('form'); if (f) f.addEventListener('submit', function () { spara(); gom(false); }); }
-  })();
 
   /* ---------- LÄS MER / VISA MINDRE ---------- */
   var TEXT = { sv: ['Läs mer', 'Visa mindre'], en: ['Read more', 'Show less'] };
