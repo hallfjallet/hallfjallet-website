@@ -64,6 +64,17 @@ SIDOR = [
     ("fakta", "karta", "50% 50%"),
     ("kontakt", "hero-sallskapsrum-mork", "50% 50%"),
 ]
+# Helsidor med bara bilder, insprängda efter avsnitt nr (1 = omslaget). En bild fyller sidan, två bilder står sida vid sida.
+BILDSIDOR = {
+    4: [(["rum-fatolj", "rum-handfat"], ["50% 60%", "50% 50%"])],         # ett av rummen, efter Sedan 1943
+    5: [(["odlingen-blommor", "odlingen-dalen"], ["50% 50%", "50% 60%"])],   # odlingen i Ottsjö, efter Med rötterna i Ottsjö
+    6: [(["koket-anga", "skafferi"], ["50% 50%", "50% 50%"])],             # köket och skafferiet, efter I köket
+    7: [(["cocktail", "vin-ost"], ["50% 50%", "50% 45%"])],                # en cocktail och ett glas vin, efter När landskap möts
+    8: [(["mat-margben", "mat-panna"], ["50% 50%", "50% 50%"])],           # matlagning, efter Människorna
+    9: [(["bastu"], ["50% 50%"])],                                         # bastun med utsikt, efter Genom årstiderna
+    10: [(["loftet-schack", "loftet-kaffe"], ["50% 50%", "50% 50%"])],      # loftet: schackbrädet och kaffet, efter Att vistas på fjället
+    11: [(["frukost"], ["50% 50%"])],                                       # frukost vid fönstret, efter Utmärkelser
+}
 LOGGA = "../assets/img/hallfjallet-logo.png"
 
 
@@ -139,7 +150,7 @@ def bygg_html(lang):
   <div class="titel"><h1>{h2}</h1>{stycken(a["delar"], False)}</div></section>''')
         elif layout == "lang":
             sidor.append(f'''<section class="sida lang"><div class="text"><h2>{h2}</h2><div class="spalter">{stycken(a["delar"])}</div></div>
-  <div class="bildyta">{bild(b, pos)}</div>{folio(n, "v", cfg["folio"])}</section>''')
+  <div class="bildyta">{bild(b, pos)}</div>{folio(len(sidor) + 1, "v", cfg["folio"])}</section>''')
         elif layout.startswith("raden"):
             rad = [t for k, t in a["delar"] if k == "kursiv"][0]
             spans = e(rad)
@@ -147,10 +158,10 @@ def bygg_html(lang):
         elif layout.startswith("uppslag"):
             sida = "h" if "vand" in layout else "v"
             sidor.append(f'''<section class="sida {layout}"><div class="text"><h2>{h2}</h2>{stycken(a["delar"])}</div>
-  <div class="bildyta">{bild(b, pos)}</div>{folio(n, sida, cfg["folio"])}</section>''')
+  <div class="bildyta">{bild(b, pos)}</div>{folio(len(sidor) + 1, sida, cfg["folio"])}</section>''')
         elif layout == "folk":
             sidor.append(f'''<section class="sida folk"><div class="bildyta">{bild(b, pos)}</div>
-  <div class="text"><div><h2>{h2}</h2></div><div class="spalter">{stycken(a["delar"])}</div></div>{folio(n, "h", cfg["folio"])}</section>''')
+  <div class="text"><div><h2>{h2}</h2></div><div class="spalter">{stycken(a["delar"])}</div></div>{folio(len(sidor) + 1, "h", cfg["folio"])}</section>''')
         elif layout == "aktiviteter":
             # Text överst i två spalter, sedan aktiviteterna med var sin bild (som Genom årstiderna)
             intro, kol, aktuell, efter = [], [], None, ""
@@ -169,7 +180,7 @@ def bygg_html(lang):
             intro_html = f"<p>{e(' '.join(vanliga))}</p>" + "".join(f'<p class="slut">{e(t)}</p>' for t in slutrad)
             fyra = "".join(f'<div><div class="bildyta">{bild(b[i], pos[i])}</div><h3>{e(t)}</h3>' + "".join(f"<p>{e(p)}</p>" for p in ps) + "</div>"
                            for i, (t, ps) in enumerate(kol))
-            sidor.append(f'''<section class="sida aktiviteter"><h2>{h2}</h2><div class="intro">{intro_html}</div><div class="fyra">{fyra}</div>{efter}{folio(n, "v", cfg["folio"])}</section>''')
+            sidor.append(f'''<section class="sida aktiviteter"><h2>{h2}</h2><div class="intro">{intro_html}</div><div class="fyra">{fyra}</div>{efter}{folio(len(sidor) + 1, "v", cfg["folio"])}</section>''')
         elif layout == "arstider":
             kol, aktuell = [], None
             for k, t in a["delar"]:
@@ -179,7 +190,7 @@ def bygg_html(lang):
                     aktuell[1].append(t)
             tre = "".join(f'<div><div class="bildyta">{bild(b[i], pos[i])}</div><h3>{e(t)}</h3>' + "".join(f"<p>{e(p)}</p>" for p in ps) + "</div>"
                           for i, (t, ps) in enumerate(kol))
-            sidor.append(f'''<section class="sida arstider"><h2>{h2}</h2><div class="tre">{tre}</div>{folio(n, "v", cfg["folio"])}</section>''')
+            sidor.append(f'''<section class="sida arstider"><h2>{h2}</h2><div class="tre">{tre}</div>{folio(len(sidor) + 1, "v", cfg["folio"])}</section>''')
         elif layout == "pris":
             ar, rader, aktuell = "", [], None
             for k, t in a["delar"]:
@@ -191,7 +202,7 @@ def bygg_html(lang):
                     ar = t
             lis = "".join(f'<li><span class="vem">{e(t)}</span><span class="vad">' + "".join(f"<span>{e(p)}</span>" for p in ps) + "</span></li>" for t, ps in rader)
             sidor.append(f'''<section class="sida pris"><div class="bildyta">{bild(b, pos)}</div>
-  <div class="text"><h2>{h2}</h2><p class="ar">{e(ar)}</p><ul>{lis}</ul></div>{folio(n, "h", cfg["folio"])}</section>''')
+  <div class="text"><h2>{h2}</h2><p class="ar">{e(ar)}</p><ul>{lis}</ul></div>{folio(len(sidor) + 1, "h", cfg["folio"])}</section>''')
         elif layout == "fakta":
             dl, aktuell = [], None
             for k, t in a["delar"]:
@@ -201,13 +212,13 @@ def bygg_html(lang):
                     aktuell[1].append(t)
             rader = "".join(f"<dt>{e(t)}</dt><dd>" + "".join(f"<p>{lank(e(p))}</p>" for p in ps) + "</dd>" for t, ps in dl)
             sidor.append(f'''<section class="sida fakta"><div class="text"><h2>{h2}</h2><dl>{rader}</dl></div>
-  <div class="bildyta">{bild(b, pos)}</div>{folio(n, "v", cfg["folio"])}</section>''')
+  <div class="bildyta">{bild(b, pos)}</div>{folio(len(sidor) + 1, "v", cfg["folio"])}</section>''')
         elif layout == "oversikt":
             info = "".join(f"<p>{e(t)}</p>" for k, t in a["delar"] if k == "p")
             figs = "".join(f'<figure><img src="jpg/{nm}.jpg" alt=""><figcaption><b>{i:02d} · {e(t)}</b>{e(c)}</figcaption></figure>'
                            for i, (nm, (t, c)) in enumerate(zip(BILDOVERSIKT, cfg["bildtexter"]), 1))
             sidor.append(f'''<section class="sida oversikt"><div class="huvudrad"><h2>{h2}</h2><div class="info">{info}</div></div>
-  <div class="rutnat">{figs}</div>{folio(n, "v", cfg["folio"])}</section>''')
+  <div class="rutnat">{figs}</div>{folio(len(sidor) + 1, "v", cfg["folio"])}</section>''')
         elif layout == "kontakt":
             ps = [t for k, t in a["delar"] if k == "p"]
             sista = [t for k, t in a["delar"] if k == "kursiv"]
@@ -220,6 +231,10 @@ def bygg_html(lang):
             s = f'<p class="sista">{e(sista[0])}</p>' if sista else ""
             sidor.append(f'''<section class="sida kontakt">{bild(b, pos)}<div class="slöja"></div>
   <div class="ruta"><img class="logga" src="jpg/logga-ljus.png" alt="Hållfjället"><h2>{h2}</h2>{intro}{g}{s}</div></section>''')
+        for bilder, lagen in BILDSIDOR.get(n, []):
+            klass = "bildsida dubbel" if len(bilder) > 1 else "bildsida"
+            inne = "".join(f'<div class="bildyta">{bild(bb, pp)}</div>' for bb, pp in zip(bilder, lagen))
+            sidor.append(f'<section class="sida {klass}">{inne}</section>')
     titel = "Hållfjället – " + ("Press kit" if lang == "en" else "Pressmaterial")
     return f'''<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>{titel}</title>
@@ -234,8 +249,8 @@ def gor_jpg(namn):
         return
     storlekar = sorted(ROT.glob(f"assets/img/{namn}-*.webp"), key=lambda p: Image.open(p).width)
     im = Image.open(storlekar[-1]).convert("RGB")
-    im.thumbnail((2400, 2400), Image.LANCZOS)
-    im.save(mal, quality=84, optimize=True, progressive=True)
+    im.thumbnail((2000, 2000), Image.LANCZOS)
+    im.save(mal, quality=80, optimize=True, progressive=True)
 
 
 JPG.mkdir(exist_ok=True)

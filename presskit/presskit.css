@@ -166,3 +166,8 @@ a { color: inherit; text-decoration: none; }
 .aktiviteter .intro { column-count: 1; text-align: center; max-width: 205mm; margin-left: auto; margin-right: auto; }
 .aktiviteter .intro p.slut { margin-top: 2.5mm; }
 .aktiviteter .efter { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* Helsidor med bara bilder (rummen, köket, loftet), insprängda mellan textsidorna */
+.bildsida .bildyta { position: absolute; inset: 0; }
+.bildsida.dubbel { display: flex; }
+.bildsida.dubbel .bildyta { position: relative; inset: auto; width: 50%; height: 100%; }
