@@ -58,7 +58,7 @@
 
   /* ---------- Logga och meny: ljusa på mörka bilder ---------- */
   var huvud = document.querySelector('.huvud');
-  var ytor = [].slice.call(document.querySelectorAll('.hero, .bild, .uppslag-bild, .nyhetsbrev'));
+  var ytor = [].slice.call(document.querySelectorAll('.hero, .bild, .uppslag-bild, .nb-bild'));
   function farg() {
     if (!huvud) return;
     var y = huvud.getBoundingClientRect().top + 10, ljus = false;

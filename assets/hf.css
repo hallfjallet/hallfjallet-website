@@ -189,43 +189,53 @@ a.epost { text-decoration: underline; text-underline-offset: 3px; text-decoratio
 .koordinater svg { width: 24px; height: 24px; }
 .koordinater span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
-/* Nyhetsbrevet: ljust kort som på hallfjallet.se */
-.nyhetsbrev .kort {
-  background: var(--ljus); border-radius: 6px; max-width: 570px; margin: 0 auto;
-  padding: 30px 30px 40px; box-shadow: 0 10px 30px -12px rgba(33, 35, 38, .25);
+/* Nyhetsbrevet: en lugn ruta i papperstonen ovanpå lagbilden, den sista bilden före sidfoten (hennes val, december 2026).
+   Rutan ligger lågt, över bordet, så att allas ansikten syns ovanför den. */
+.nyhetsbrev { position: relative; min-height: max(var(--skarm), 860px); display: flex; justify-content: center; align-items: flex-end;
+  padding: 120px 30px 48px; overflow: hidden; background: #2a2723; }
+.nb-bild { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos-d, 50% 50%); }
+.nyhetsbrev .kol { position: relative; z-index: 1; width: 100%; max-width: 760px; text-align: center; }
+.kuvert { background: var(--papper); padding: 34px 48px 26px; border-radius: 3px; box-shadow: 0 20px 50px -20px rgba(20,18,15,.55); }
+.kuvert h2 { margin: 0; font-size: 30px; }
+.kuvert .text { margin-top: 12px; }
+.kuvert .text p { margin: 0 auto 6px; max-width: 560px; }
+.nyhetsbrev .nb-form { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 24px; margin-top: 18px; }
+.nyhetsbrev .nb-rad { flex: 2 1 300px; }
+.nyhetsbrev .nb-form > .nb-falt { flex: 1.4 1 200px; }
+.nyhetsbrev .nb-skicka, .nyhetsbrev .nb-status, .nyhetsbrev .nb-fot { flex: 1 0 100%; }
+.nyhetsbrev .knapp { border: 0; border-bottom: 1px solid currentColor; border-radius: 0; padding: 6px 0 4px; gap: 10px; margin: 6px auto 0;
+  font-family: var(--rubrik); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; justify-content: center; flex: 0 0 auto; }
+@media (hover: hover) { .nyhetsbrev .knapp:hover { color: inherit; background: none; opacity: .6; } }
+.nyhetsbrev .nb-status { margin-top: 8px; }
+.nyhetsbrev .nb-status:empty { min-height: 0; margin: 0; }
+.nyhetsbrev .nb-fot { margin-top: 12px; }
+@media (max-width: 800px) {
+  /* Mobilen: bilden fyller skärmen och rutan lägger sig över dess nedre del (bordet) och fortsätter ut på papperstonen */
+  .nyhetsbrev { display: block; min-height: 0; padding: 0 0 50px; background: var(--papper); }
+  .nb-bild { position: relative; display: block; height: var(--skarm); min-height: 480px; object-position: var(--pos-m, 50% 50%); }
+  .nyhetsbrev .kol { margin: -30vh auto 0; padding: 0 12px; }
+  @supports (height: 100svh) { .nyhetsbrev .kol { margin-top: -30svh; } }
+  .kuvert { padding: 26px 20px 18px; }
+  .kuvert h2 { font-size: 22px; }
+  .kuvert .text p { font-size: 15px; }
+  .nyhetsbrev .nb-form { display: block; }
+  .nyhetsbrev .knapp { display: flex; white-space: nowrap; font-size: 14px; }
 }
-.nyhetsbrev .kol { width: 100%; max-width: 570px; }
-.nyhetsbrev .text { margin-bottom: 10px; }
-/* Bakom kortet: dubbelexponering av sällskapsrummet och den dimmiga sjön (hennes val, D1).
-   Kortet ligger centrerat högst upp, över fönstret, så att bordet, schackspelet och boken syns under det. */
-.nyhetsbrev { position: relative; overflow: hidden; justify-content: center; align-items: flex-start; padding-top: 120px;
-  background: #2a2723 url(/assets/img/hero-sallskapsrum-1920.webp) 18% 92% / cover no-repeat; }
-.nyhetsbrev::before { content: ""; position: absolute; inset: 0; background: url(/assets/img/lake-mist-1920.webp) 50% 60% / cover no-repeat; opacity: .38; }
-.nyhetsbrev::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,27,25,.45) 0%, rgba(28,27,25,.12) 45%, rgba(28,27,25,0) 70%); }
-.nyhetsbrev .kol { position: relative; z-index: 1; max-width: 520px; }
-/* Ingen ruta (hennes val): ljusgrå text direkt på bilden, med en mjuk mörk skugga bakom så att den är tydlig */
-.nyhetsbrev .kort { position: relative; background: none; box-shadow: none; color: var(--gra); }
-.nyhetsbrev .kort::before { content: ""; position: absolute; inset: -70px -110px; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(20,18,15,.66), rgba(20,18,15,.3) 60%, rgba(20,18,15,0)); }
-.nyhetsbrev .kort h2, .nyhetsbrev .kort p { color: var(--gra); text-shadow: 0 0 14px rgba(20,18,15,.75), 0 0 2px rgba(20,18,15,.5); }
-.nyhetsbrev .kort .text p { font-size: 17px; }
-.nyhetsbrev .knapp { color: var(--gra); border: 0; padding: 8px 4px; text-shadow: 0 0 14px rgba(20,18,15,.75); }
-@media (hover: hover) { .nyhetsbrev .knapp:hover { color: var(--gra); background: none; opacity: .65; } }
 /* Anmälan till nyhetsbrevet (skickas direkt till Mailchimp): tunna linjer, ljusgrå text, inga rutor */
 .nb-form { margin: 18px auto 0; max-width: 460px; text-align: left; }
 .nb-rad { display: flex; gap: 24px; }
 .nb-rad .nb-falt { flex: 1; min-width: 0; }
 .nb-falt { display: block; margin: 0 0 18px; }
-.nb-falt span { display: block; font-family: var(--rubrik); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gra); text-shadow: 0 0 12px rgba(20,18,15,.7); opacity: .85; }
-.nb-falt input { width: 100%; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid rgba(207,204,196,.6); border-radius: 0; padding: 8px 0 6px;
-  font: inherit; font-size: 16px; color: var(--gra); outline: none; transition: border-color .3s ease; -webkit-appearance: none; appearance: none; }
-.nb-falt input:focus { border-bottom-color: var(--gra); }
-.nb-falt input:-webkit-autofill { -webkit-text-fill-color: var(--gra); transition: background-color 9999s; }
+.nb-falt span { display: block; font-family: var(--rubrik); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); opacity: .7; }
+.nb-falt input { width: 100%; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid rgba(67,67,65,.35); border-radius: 0; padding: 8px 0 6px;
+  font: inherit; font-size: 16px; color: var(--text); outline: none; transition: border-color .3s ease; -webkit-appearance: none; appearance: none; }
+.nb-falt input:focus { border-bottom-color: var(--text); }
+.nb-falt input:-webkit-autofill { -webkit-text-fill-color: var(--text); transition: background-color 9999s; }
 .nb-falla { position: absolute; left: -5000px; }
 .nb-form .nb-skicka { display: flex; margin: 8px auto 0; font: inherit; font-size: 16px; }
 .nb-skicka[disabled] { opacity: .5; cursor: default; }
-.nb-status { min-height: 1.4em; margin: 14px 0 0; text-align: center; color: var(--gra); text-shadow: 0 0 12px rgba(20,18,15,.7); }
-.nb-fot { margin: 6px 0 0; text-align: center; font-size: 13px; color: var(--gra); opacity: .7; }
+.nb-status { min-height: 1.4em; margin: 14px 0 0; text-align: center; }
+.nb-fot { margin: 6px 0 0; text-align: center; font-size: 13px; opacity: .7; }
 .nb-form.skickad .nb-rad, .nb-form.skickad > .nb-falt, .nb-form.skickad .nb-skicka { display: none; }
 @media (max-width: 800px) { .nb-rad { gap: 16px; } }
 
@@ -372,8 +382,6 @@ a.epost { text-decoration: underline; text-underline-offset: 3px; text-decoratio
   h1, h2 { font-size: 24.26px; margin: 10px 0; }
   .text { margin-top: 10px; }
   .bildspel img, .bild img { object-position: var(--pos-m, 50% 50%); }
-  .nyhetsbrev.avsnitt { padding: 110px 20px 60px; justify-content: center; align-items: flex-start; background-image: url(/assets/img/hero-sallskapsrum-1280.webp); background-position: 12% 100%; }
-  .nyhetsbrev::before { background-image: url(/assets/img/lake-mist-1280.webp); }
   .till-toppen { right: 20px; bottom: 20px; }
 }
 @media (max-width: 380px) { .avsnitt { padding: 60px 40px; } }
@@ -429,3 +437,4 @@ a.epost { text-decoration: underline; text-underline-offset: 3px; text-decoratio
 .utmarkelser ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 46px; }
 .utmarkelser li { font-family: var(--rubrik); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; }
 .utmarkelser li span { display: block; font-family: var(--brod); text-transform: none; letter-spacing: .015em; font-size: 14px; opacity: .75; }
+
