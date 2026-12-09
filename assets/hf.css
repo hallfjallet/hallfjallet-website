@@ -189,43 +189,42 @@ a.epost { text-decoration: underline; text-underline-offset: 3px; text-decoratio
 .koordinater svg { width: 24px; height: 24px; }
 .koordinater span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
-/* Nyhetsbrevet: ljust kort som på hallfjallet.se */
-.nyhetsbrev .kort {
-  background: var(--ljus); border-radius: 6px; max-width: 570px; margin: 0 auto;
-  padding: 30px 30px 40px; box-shadow: 0 10px 30px -12px rgba(33, 35, 38, .25);
+/* Nyhetsbrevet: ett litet kuvert på den vanliga papperstonen (hennes idé, december 2026).
+   Kuvertets flik är ett tunt V högst upp, och en poststämpel med Hållfjället · Ottsjö · 1943 sitter snett i hörnet. */
+.nyhetsbrev { align-items: center; }
+.nyhetsbrev .kol { width: 100%; max-width: 560px; }
+.kuvert { position: relative; background: var(--ljus); padding: 92px 48px 40px; border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(67,67,65,.08), 0 18px 40px -22px rgba(33,35,38,.35); }
+.kuvert-flik { position: absolute; left: 0; top: 0; width: 100%; height: 74px; color: var(--text); opacity: .28; pointer-events: none; }
+.kuvert .stampel { position: absolute; top: 16px; right: 18px; width: 86px; height: 86px; color: var(--text); opacity: .5; transform: rotate(-12deg); pointer-events: none; }
+.stampel text { font-family: var(--rubrik); font-size: 9.6px; letter-spacing: .2em; fill: currentColor; }
+.kuvert h2 { margin-top: 0; }
+.kuvert .text p { font-size: 17px; }
+.nyhetsbrev .knapp { border: 0; border-bottom: 1px solid currentColor; border-radius: 0; padding: 6px 0 4px; gap: 10px;
+  font-family: var(--rubrik); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+@media (hover: hover) { .nyhetsbrev .knapp:hover, .brevruta .knapp:hover { color: inherit; background: none; opacity: .6; } }
+@media (max-width: 800px) {
+  .nyhetsbrev.avsnitt { padding: 90px 16px 60px; }
+  .kuvert { padding: 84px 22px 30px; }
+  .nyhetsbrev .knapp { white-space: nowrap; font-size: 14px; }
+  .kuvert-flik { height: 60px; }
+  .kuvert .stampel { width: 70px; height: 70px; top: 12px; right: 10px; }
 }
-.nyhetsbrev .kol { width: 100%; max-width: 570px; }
-.nyhetsbrev .text { margin-bottom: 10px; }
-/* Bakom kortet: dubbelexponering av sällskapsrummet och den dimmiga sjön (hennes val, D1).
-   Kortet ligger centrerat högst upp, över fönstret, så att bordet, schackspelet och boken syns under det. */
-.nyhetsbrev { position: relative; overflow: hidden; justify-content: center; align-items: flex-start; padding-top: 120px;
-  background: #2a2723 url(/assets/img/hero-sallskapsrum-1920.webp) 18% 92% / cover no-repeat; }
-.nyhetsbrev::before { content: ""; position: absolute; inset: 0; background: url(/assets/img/lake-mist-1920.webp) 50% 60% / cover no-repeat; opacity: .38; }
-.nyhetsbrev::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,27,25,.45) 0%, rgba(28,27,25,.12) 45%, rgba(28,27,25,0) 70%); }
-.nyhetsbrev .kol { position: relative; z-index: 1; max-width: 520px; }
-/* Ingen ruta (hennes val): ljusgrå text direkt på bilden, med en mjuk mörk skugga bakom så att den är tydlig */
-.nyhetsbrev .kort { position: relative; background: none; box-shadow: none; color: var(--gra); }
-.nyhetsbrev .kort::before { content: ""; position: absolute; inset: -70px -110px; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(20,18,15,.66), rgba(20,18,15,.3) 60%, rgba(20,18,15,0)); }
-.nyhetsbrev .kort h2, .nyhetsbrev .kort p { color: var(--gra); text-shadow: 0 0 14px rgba(20,18,15,.75), 0 0 2px rgba(20,18,15,.5); }
-.nyhetsbrev .kort .text p { font-size: 17px; }
-.nyhetsbrev .knapp { color: var(--gra); border: 0; padding: 8px 4px; text-shadow: 0 0 14px rgba(20,18,15,.75); }
-@media (hover: hover) { .nyhetsbrev .knapp:hover { color: var(--gra); background: none; opacity: .65; } }
 /* Anmälan till nyhetsbrevet (skickas direkt till Mailchimp): tunna linjer, ljusgrå text, inga rutor */
 .nb-form { margin: 18px auto 0; max-width: 460px; text-align: left; }
 .nb-rad { display: flex; gap: 24px; }
 .nb-rad .nb-falt { flex: 1; min-width: 0; }
 .nb-falt { display: block; margin: 0 0 18px; }
-.nb-falt span { display: block; font-family: var(--rubrik); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gra); text-shadow: 0 0 12px rgba(20,18,15,.7); opacity: .85; }
-.nb-falt input { width: 100%; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid rgba(207,204,196,.6); border-radius: 0; padding: 8px 0 6px;
-  font: inherit; font-size: 16px; color: var(--gra); outline: none; transition: border-color .3s ease; -webkit-appearance: none; appearance: none; }
-.nb-falt input:focus { border-bottom-color: var(--gra); }
-.nb-falt input:-webkit-autofill { -webkit-text-fill-color: var(--gra); transition: background-color 9999s; }
+.nb-falt span { display: block; font-family: var(--rubrik); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); opacity: .7; }
+.nb-falt input { width: 100%; box-sizing: border-box; background: transparent; border: 0; border-bottom: 1px solid rgba(67,67,65,.35); border-radius: 0; padding: 8px 0 6px;
+  font: inherit; font-size: 16px; color: var(--text); outline: none; transition: border-color .3s ease; -webkit-appearance: none; appearance: none; }
+.nb-falt input:focus { border-bottom-color: var(--text); }
+.nb-falt input:-webkit-autofill { -webkit-text-fill-color: var(--text); transition: background-color 9999s; }
 .nb-falla { position: absolute; left: -5000px; }
 .nb-form .nb-skicka { display: flex; margin: 8px auto 0; font: inherit; font-size: 16px; }
 .nb-skicka[disabled] { opacity: .5; cursor: default; }
-.nb-status { min-height: 1.4em; margin: 14px 0 0; text-align: center; color: var(--gra); text-shadow: 0 0 12px rgba(20,18,15,.7); }
-.nb-fot { margin: 6px 0 0; text-align: center; font-size: 13px; color: var(--gra); opacity: .7; }
+.nb-status { min-height: 1.4em; margin: 14px 0 0; text-align: center; }
+.nb-fot { margin: 6px 0 0; text-align: center; font-size: 13px; opacity: .7; }
 .nb-form.skickad .nb-rad, .nb-form.skickad > .nb-falt, .nb-form.skickad .nb-skicka { display: none; }
 @media (max-width: 800px) { .nb-rad { gap: 16px; } }
 
@@ -372,8 +371,6 @@ a.epost { text-decoration: underline; text-underline-offset: 3px; text-decoratio
   h1, h2 { font-size: 24.26px; margin: 10px 0; }
   .text { margin-top: 10px; }
   .bildspel img, .bild img { object-position: var(--pos-m, 50% 50%); }
-  .nyhetsbrev.avsnitt { padding: 110px 20px 60px; justify-content: center; align-items: flex-start; background-image: url(/assets/img/hero-sallskapsrum-1280.webp); background-position: 12% 100%; }
-  .nyhetsbrev::before { background-image: url(/assets/img/lake-mist-1280.webp); }
   .till-toppen { right: 20px; bottom: 20px; }
 }
 @media (max-width: 380px) { .avsnitt { padding: 60px 40px; } }
@@ -429,3 +426,29 @@ a.epost { text-decoration: underline; text-underline-offset: 3px; text-decoratio
 .utmarkelser ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 46px; }
 .utmarkelser li { font-family: var(--rubrik); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; }
 .utmarkelser li span { display: block; font-family: var(--brod); text-transform: none; letter-spacing: .015em; font-size: 14px; opacity: .75; }
+
+/* ---------- Brevrutan: ett litet kuvert som glider upp i hörnet för förstagångsbesökare ----------
+   Visas en gång, när besökaren har kommit en bit ner på startsidan (inte direkt), aldrig när
+   nyhetsbrevsavsnittet syns. Stängd eller anmäld = visas inte igen (sparas i webbläsaren, inga kakor). */
+.brevruta { position: fixed; right: 28px; bottom: 28px; z-index: 40; width: 340px; max-width: calc(100vw - 32px);
+  background: var(--ljus); color: var(--text); padding: 58px 26px 20px; border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(67,67,65,.08), 0 22px 50px -18px rgba(33,35,38,.45);
+  opacity: 0; transform: translateY(24px); visibility: hidden;
+  transition: opacity .8s ease, transform .8s ease, visibility 0s linear .8s; }
+.brevruta.synlig { opacity: 1; transform: none; visibility: visible; transition: opacity .8s ease, transform .8s ease; }
+.brevruta .kuvert-flik { height: 44px; }
+.brevruta .stampel { position: absolute; top: 8px; left: 14px; width: 52px; height: 52px; color: var(--text); opacity: .45; transform: rotate(-12deg); pointer-events: none; }
+.brevruta-rubrik { margin: 0 0 6px; font-family: var(--rubrik); font-size: 17px; letter-spacing: .0625em; text-transform: uppercase; text-align: center; }
+.brevruta-text { margin: 0 0 6px; font-size: 15px; line-height: 1.45; text-align: center; }
+.brevruta .nb-form { margin-top: 10px; }
+.brevruta .nb-falt { margin-bottom: 10px; }
+.brevruta .knapp { margin: 4px auto 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; padding: 6px 0 4px; gap: 10px;
+  font-family: var(--rubrik); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.brevruta .nb-status { margin-top: 8px; font-size: 14px; }
+.brevruta .nb-status:empty { display: none; }
+.brevruta-stang { position: absolute; top: 10px; right: 10px; appearance: none; background: none; border: 0; padding: 6px; cursor: pointer; color: var(--text); opacity: .6; line-height: 0; }
+.brevruta-stang svg { width: 14px; height: 14px; }
+@media (hover: hover) { .brevruta-stang:hover { opacity: 1; } }
+@media (max-width: 800px) { .brevruta { right: 12px; left: 12px; bottom: 12px; width: auto; margin: 0 auto; max-width: 400px; padding: 44px 22px 14px; }
+  .brevruta .kuvert-flik { height: 34px; } .brevruta .stampel { width: 42px; height: 42px; top: 6px; left: 10px; } .brevruta-text { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .brevruta, .brevruta.synlig { transition: none; transform: none; } }
