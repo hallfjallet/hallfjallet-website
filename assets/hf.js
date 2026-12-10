@@ -4,6 +4,9 @@
   var smal = window.matchMedia('(max-width: 800px)');
   var lugn = window.matchMedia('(prefers-reduced-motion: reduce)');
   var sprak = /^en/i.test(rot.lang) ? 'en' : 'sv';
+  // Sidhuvudet har fått sina rätta färger utan övergång; slå på övergångarna först efter första ritningen
+  void getComputedStyle(rot).color;
+  window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { rot.classList.remove('laddar'); }); });
 
   /* ---------- Bildspelet ---------- */
   var bilder = [].slice.call(document.querySelectorAll('.bildspel img'));
