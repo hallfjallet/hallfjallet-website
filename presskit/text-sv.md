@@ -47,7 +47,7 @@ Hållfjället är fortfarande i allra högsta grad en fjällstation. Och precis 
 
 Nere i byn Ottsjö, vid foten av fjället, ligger Hållfjällets köksträdgård.
 
-Här odlar vi våra egna grönsaker, örter och blommor. Den nordliga odlingssäsongen är kort men generös, med långa ljusa dagar och svala nätter. Varje år innebär nya upptäckter kring vad som går att odla på våra breddgrader och hur långt det går att förlänga säsongen.
+Tillsammans med trädgårdsmästaren och kocken Jens Carlsson odlar vi våra egna grönsaker, örter och blommor. Den nordliga odlingssäsongen är kort men generös, med långa ljusa dagar och svala nätter. Varje år innebär nya upptäckter kring vad som går att odla på våra breddgrader och hur långt det går att förlänga säsongen.
 
 Ännu i slutet av november 2026, när marken var täckt av snö och temperaturen sjönk till minus sexton grader, fanns spenat, grönkål, vinterkrasse och brysselkål att skörda. Under snön bevarar timjan sin doft, medan morötterna vilar i den frusna jorden.
 
@@ -99,7 +99,7 @@ Krögarparet Linda och Rodrigo Pérez har båda sin bakgrund i Stockholms restau
 
 Linda är utbildad i restaurang- och måltidskunskap vid Grythyttan och har arbetat på Mathias Dahlgren och Esperanto. Vid sidan av arbetet som sommelier och krögare är hon sedan många år vinskribent för Svenska Dagbladet och sekreterare i Svenska Dryckesakademien.
 
-Tillsammans med Carl och Maria och en liten skara människor med olika kunskaper och erfarenheter för de berättelsen om Hållfjället vidare.
+Tillsammans med Carl och Maria och ett litet team av människor med olika kunskaper och erfarenheter för de berättelsen om Hållfjället vidare. Sommelier Pernilla Flinkfeldt, trädgårdsmästaren och kocken Jens Carlsson, kocken Anders Andersson och Terese Dawe, som arbetar med fjällstationen och dess gäster, bidrar alla med sin kunskap, nyfikenhet och kreativitet.
 
 Att arbeta här innebär att gränserna mellan odlingen, köket, matsalen och fjället sällan är särskilt tydliga. Den som förbereder kvällens middag kan ha ägnat förmiddagen åt att skörda grönsaker eller transportera varor upp på fjället.
 
@@ -210,11 +210,11 @@ Knappt åtta kilometer från Ottsjö, med omkring 300 meters stigning. Till fots
 
 **Köket**
 
-Under ledning av kocken Rodrigo Pérez, med fokus på säsongens råvaror, den egna odlingen, det vilda och konsten att ta till vara.
+Under ledning av kocken Rodrigo Pérez, tillsammans med kockarna Jens Carlsson och Anders Andersson, med fokus på säsongens råvaror, den egna köksträdgården, vilda råvaror och konsten att bevara dem.
 
 **Vinkällaren**
 
-Uppbyggd av sommelieren Linda Pérez, med fokus på små vinodlare, hantverk och viner med tydlig ursprungskaraktär.
+Kurerad av sommelier och vinskribent Linda Pérez i samarbete med sommelier Pernilla Flinkfeldt, med fokus på små vinodlare, hantverk och viner med en tydlig känsla för sitt ursprung.
 
 **Vintersäsongen 2027**
 

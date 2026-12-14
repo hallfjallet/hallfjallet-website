@@ -47,7 +47,7 @@ The house is still very much a mountain lodge. And that is precisely how we wish
 
 Down in the village of Ottsjö, at the foot of the mountains, lies Hållfjället's kitchen garden.
 
-Here, we grow our own vegetables, herbs and flowers. The northern growing season is short but generous, with long hours of daylight and cool nights. Each year brings new discoveries about what can be grown in this part of the world, and how far the season can be extended.
+Together with gardener and chef Jens Carlsson, we grow our own vegetables, herbs and flowers. The northern growing season is short but generous, with long hours of daylight and cool nights. Each year brings new discoveries about what can be grown in this part of the world, and how far the season can be extended.
 
 Even in late November 2026, with snow covering the ground and temperatures falling to minus sixteen degrees Celsius, there was spinach, kale, winter cress and Brussels sprouts to harvest. Beneath the snow, thyme retains its fragrance, while carrots rest in the frozen soil.
 
@@ -99,7 +99,7 @@ Restaurateurs Linda and Rodrigo Pérez both have backgrounds in Stockholm's rest
 
 Linda studied restaurant and culinary arts at Grythyttan and has worked at Mathias Dahlgren and Esperanto. Alongside her work as a sommelier and restaurateur, she is a longstanding wine writer for Svenska Dagbladet and secretary of the Swedish Drinks Academy.
 
-Together with Carl and Maria, and a small team of people with different skills and experiences, they carry the story of Hållfjället forward.
+Together with Carl and Maria, and a small team of people with different skills and experiences, they carry the story of Hållfjället forward. Sommelier Pernilla Flinkfeldt, gardener and chef Jens Carlsson, chef Anders Andersson and Terese Dawe, who works with the lodge and its guests, each bring their own knowledge, curiosity and creativity to the house.
 
 Working here means that the boundaries between the garden, kitchen, dining room and mountain are rarely fixed. The person preparing dinner may have spent the morning harvesting vegetables or bringing supplies up the mountain.
 
@@ -210,11 +210,11 @@ Overnight accommodation, five-course dinner, breakfast and sauna.
 
 **The kitchen**
 
-Led by chef Rodrigo Pérez, with a focus on seasonal produce, the team's own kitchen garden, wild ingredients and preservation.
+Led by chef Rodrigo Pérez, working alongside chefs Jens Carlsson and Anders Andersson, with a focus on seasonal produce, the team’s own kitchen garden, wild ingredients and preservation.
 
 **The wine cellar**
 
-Curated by sommelier Linda Pérez, with a focus on small growers, craftsmanship and wines with a distinct sense of place.
+Curated by sommelier and wine writer Linda Pérez, in collaboration with sommelier Pernilla Flinkfeldt, with a focus on small growers, craftsmanship and wines with a distinct sense of place.
 
 **Winter season 2027**
 
