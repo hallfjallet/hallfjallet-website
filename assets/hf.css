@@ -453,9 +453,14 @@ a.epost { text-decoration: underline; text-underline-offset: 3px; text-decoratio
 [data-slut].passerat, .aktuellt.tom { display: none !important; }
 /* Aktuellt: en diskret rad längst ner på bildspelet, ovanför pilen (hennes val) */
 .hero-aktuellt { position: absolute; left: 50%; bottom: 86px; transform: translateX(-50%); z-index: 6; white-space: nowrap;
-  font-family: var(--rubrik); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--text);
+  font-family: var(--rubrik); font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gra); text-shadow: 0 0 14px rgba(20,18,15,.75), 0 0 4px rgba(20,18,15,.35);
+  transition: color 1s ease, text-shadow 1s ease;
   opacity: 0; animation: hero-pil-in 1.4s ease 2.2s forwards; }
-.ljus-logga .hero-aktuellt { color: var(--gra); text-shadow: 0 0 14px rgba(20,18,15,.7); }
+/* Ljust nertill på bilden (data-rad="0"): mörk text med ljus mjuk skugga, samma övergång som loggan */
+.hero.mork-rad .hero-aktuellt { color: var(--text); text-shadow: 0 0 14px rgba(237,235,222,.85), 0 0 4px rgba(237,235,222,.5); }
+.hero .hero-pil { transition: color 1s ease; }
+.hero.mork-rad .hero-pil { color: var(--text); }
 .hero-aktuellt i { font-style: normal; margin: 0 .7em; opacity: .6; }
 .hero:not(.redo) .hero-aktuellt { animation-play-state: paused; }
 @media (hover: hover) { .hero-aktuellt:hover { opacity: .65 !important; } }
