@@ -12,8 +12,9 @@
   Typsnitten hämtas från hemsidan (visas i Apple Mail på iPhone/Mac; Gmail och Outlook visar Georgia).
   Upplägg (förslag B, hennes val): loggan i mitten och Book till höger, toppbild, liten rad
   ("Stories from the mountain"), rubrik, ingress, avsnitt som kan läggas till, flyttas och tas bort
-  (Bild, Text med rubrik, Bokningslänk, Streck), personlig hälsning, tre bilder bredvid varandra på slutet
+  (Bild, Text, Text med rubrik, Gåva, Evenemang, Bokningslänk, Streck), personlig hälsning, tre bilder bredvid varandra på slutet
   ("Tre bilder", i stället för ett bildspel) och sidfot.
+  Gåva: lägg &amp;promocode=KODEN sist i bokningslänken, så är koden redan ifylld i Bookvisit när gästen kommer dit.
   Exempelbilderna (jpg) ligger i nyhetsbrev/ på hemsidan; byt mot bilder uppladdade i Mailchimp inför utskick.
 -->
 <style>
@@ -59,6 +60,16 @@ a { color: #434341; }
 .fottext, .fottext a {
   font-family: "Suisse Neue", Georgia, "Times New Roman", serif; font-size: 12px; line-height: 1.7; color: #77766f;
 }
+.mellanrubrik, .mellanrubrik h2 {
+  font-family: "Oregon LDO", Georgia, "Times New Roman", serif; font-weight: 400; text-transform: uppercase;
+  font-size: 20px; line-height: 1.35; letter-spacing: .07em; color: #434341; text-align: center; margin: 0;
+}
+.datumrad { font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase;
+  font-size: 13px; letter-spacing: .18em; color: #77766f; text-align: center; }
+.fakta { font-family: "Suisse Neue", Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.65; color: #5d5c57; text-align: center; }
+.kodetikett { font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase; font-size: 11px; letter-spacing: .22em; color: #77766f; }
+.kod { font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase; font-size: 19px; letter-spacing: .32em; color: #434341; }
+.slutrad { font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase; font-size: 12px; letter-spacing: .2em; color: #77766f; text-align: center; }
 .bildcell img { width: 100% !important; max-width: 600px !important; height: auto !important; display: block; }
 .tredjecell img { width: 100% !important; max-width: 200px !important; height: auto !important; display: block; }
 .halvcell img { width: 100% !important; max-width: 300px !important; height: auto !important; display: block; }
@@ -68,6 +79,9 @@ a { color: #434341; }
   .ram { width: 100% !important; }
   .txt { padding-left: 28px !important; padding-right: 28px !important; }
   .huvudrubrik, .huvudrubrik h1 { font-size: 22px !important; }
+  .mellanrubrik, .mellanrubrik h2 { font-size: 18px !important; }
+  .gavokort { padding-left: 24px !important; padding-right: 24px !important; }
+  .txt-kort { padding-left: 16px !important; padding-right: 16px !important; }
   .helbild { width: 100% !important; }
 }
 </style>
@@ -152,10 +166,51 @@ a { color: #434341; }
     </td>
   </tr>
 
+  <!-- Avsnitt: Text (utan rubrik) -->
+  <tr mc:repeatable="avsnitt" mc:variant="Text">
+    <td class="txt brodtext" align="center" style="padding:36px 60px 10px;">
+      <div mc:edit="text_fri">
+        <p>A paragraph without a heading, for when the story simply continues.</p>
+      </div>
+    </td>
+  </tr>
+  <!-- Avsnitt: Gåva (ett erbjudande som en liten gåva: tunn ram, koden som en etikett, ingen reaknapp) -->
+  <tr mc:repeatable="avsnitt" mc:variant="Gåva">
+    <td class="txt-kort" align="center" style="padding:40px 40px 10px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #cfccbf;background-color:#f3f1e7;">
+        <tr><td class="gavokort" align="center" style="padding:44px 48px 40px;">
+          <div class="mellanrubrik" mc:edit="gava_rubrik"><h2>A little gift from us</h2></div>
+          <div class="brodtext" mc:edit="gava_text" style="padding-top:18px;">
+        <p>Write a few words about the gift here.</p>
+          </div>
+          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:6px auto 0;">
+            <tr><td align="center" class="kodetikett" style="padding-bottom:10px;">Your code</td></tr>
+            <tr><td align="center" style="border-top:1px solid #434341;border-bottom:1px solid #434341;padding:13px 22px 12px 28px;">
+              <div class="kod" mc:edit="gava_kod">YOURCODE</div>
+            </td></tr>
+          </table>
+          <div class="bokalank" mc:edit="gava_lank" style="padding-top:34px;"><a href="https://online.bookvisit.com/package?channelid=b6e866a4-7126-457c-83b1-7e566d886ac0&amp;langid=2">Book your stay&nbsp;&rarr;</a></div>
+        </td></tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Avsnitt: Evenemang (datumrad, rubrik, text, praktiska uppgifter och en länk) -->
+  <tr mc:repeatable="avsnitt" mc:variant="Evenemang">
+    <td class="txt" align="center" style="padding:40px 60px 10px;">
+      <div class="datumrad" mc:edit="evenemang_datum">Saturday, 1 January</div>
+      <div class="mellanrubrik" mc:edit="evenemang_rubrik" style="padding-top:12px;"><h2>An evening in the mountains</h2></div>
+      <div class="brodtext" mc:edit="evenemang_text" style="padding-top:18px;">
+        <p>Tell the story of the occasion here.</p>
+      </div>
+      <div class="fakta" mc:edit="evenemang_fakta" style="padding:2px 10px 0;">Price per person, what is included and how to book.</div>
+      <div class="bokalank" mc:edit="evenemang_lank" style="padding-top:30px;"><a href="mailto:info@hallfjallet.se?subject=Reservation">Reserve your place&nbsp;&rarr;</a></div>
+    </td>
+  </tr>
   <!-- Personlig hälsning -->
   <tr><td class="txt" align="center" style="padding:6px 60px 30px;">
     <div class="brodtext" mc:edit="halsning"><p style="margin:0 0 10px;">With warm wishes,</p></div>
     <div class="smarubrik" mc:edit="avsandare">All of us at Hållfjället</div>
+    <div class="slutrad" mc:edit="slutrad" style="padding-top:28px;">&nbsp;</div>
   </td></tr>
 
   <!-- Avslutning: tre bilder bredvid varandra (hennes val i stället för ett bildspel) -->

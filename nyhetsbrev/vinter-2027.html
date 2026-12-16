@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="robots" content="noindex">
+<title>*|MC:SUBJECT|*</title>
+<!--
+  VINTERBREVET 2027 (A new winter at Hållfjället). Ifyllt med deras text; samma uppbyggnad som hallfjallet-mall.html.
+  Subject: A new winter at Hållfjället · Preview text: Starry nights, a long winter lunch and a little gift from us.
+
+  Hållfjället – nyhetsbrevsmall för Mailchimp ("Code your own" → "Import HTML").
+  Samma känsla som hemsidan: beige rakt igenom, Oregon LDO i rubrikerna, Suisse Neue i texten.
+  Typsnitten hämtas från hemsidan (visas i Apple Mail på iPhone/Mac; Gmail och Outlook visar Georgia).
+  Upplägg (förslag B, hennes val): loggan i mitten och Book till höger, toppbild, liten rad
+  ("Stories from the mountain"), rubrik, ingress, avsnitt som kan läggas till, flyttas och tas bort
+  (Bild, Text, Text med rubrik, Gåva, Evenemang, Bokningslänk, Streck), personlig hälsning, tre bilder bredvid varandra på slutet
+  ("Tre bilder", i stället för ett bildspel) och sidfot.
+  Exempelbilderna (jpg) ligger i nyhetsbrev/ på hemsidan; byt mot bilder uppladdade i Mailchimp inför utskick.
+-->
+<style>
+@font-face { font-family: "Oregon LDO"; src: url("https://www.hallfjallet.se/assets/fonts/OregonLDO.woff") format("woff"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Suisse Neue"; src: url("https://www.hallfjallet.se/assets/fonts/SuisseNeue-Regular-WebS.woff") format("woff"); font-weight: 400; font-style: normal; }
+
+body, #bodyTable { margin: 0; padding: 0; width: 100% !important; background-color: #edebde; }
+table { border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }
+img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; display: block; height: auto; }
+p { margin: 0 0 20px; }
+a { color: #434341; }
+
+.huvudrubrik, .huvudrubrik h1 {
+  font-family: "Oregon LDO", Georgia, "Times New Roman", serif; font-weight: 400; text-transform: uppercase;
+  font-size: 26px; line-height: 1.3; letter-spacing: .0625em; color: #434341; text-align: center; margin: 0;
+}
+.brodtext {
+  font-family: "Suisse Neue", Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.72;
+  letter-spacing: .015em; color: #434341; text-align: center;
+}
+.brodtext a { color: #434341; text-decoration: underline; }
+.smarubrik, .smarubrik h2 {
+  font-family: "Oregon LDO", Georgia, "Times New Roman", serif; font-weight: 400; text-transform: uppercase;
+  font-size: 14px; line-height: 1.6; letter-spacing: .14em; color: #434341; text-align: center; margin: 0;
+}
+.bokalank a {
+  font-family: "Oregon LDO", Georgia, "Times New Roman", serif; font-weight: 400; text-transform: uppercase;
+  font-size: 16px; letter-spacing: .06em; color: #434341; text-decoration: none;
+  border-bottom: 1px solid #434341; padding-bottom: 4px;
+}
+.bokalank-huvud a {
+  font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase;
+  font-size: 15px; letter-spacing: .06em; color: #434341; text-decoration: none;
+}
+.radovan {
+  font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase;
+  font-size: 13px; letter-spacing: .18em; color: #77766f; text-align: center;
+}
+.fotlankar, .fotlankar a {
+  font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase;
+  font-size: 13px; letter-spacing: .14em; line-height: 2; color: #434341; text-decoration: none;
+}
+.fottext, .fottext a {
+  font-family: "Suisse Neue", Georgia, "Times New Roman", serif; font-size: 12px; line-height: 1.7; color: #77766f;
+}
+.mellanrubrik, .mellanrubrik h2 {
+  font-family: "Oregon LDO", Georgia, "Times New Roman", serif; font-weight: 400; text-transform: uppercase;
+  font-size: 20px; line-height: 1.35; letter-spacing: .07em; color: #434341; text-align: center; margin: 0;
+}
+.datumrad { font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase;
+  font-size: 13px; letter-spacing: .18em; color: #77766f; text-align: center; }
+.fakta { font-family: "Suisse Neue", Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.65; color: #5d5c57; text-align: center; }
+.kodetikett { font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase; font-size: 11px; letter-spacing: .22em; color: #77766f; }
+.kod { font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase; font-size: 19px; letter-spacing: .32em; color: #434341; }
+.slutrad { font-family: "Oregon LDO", Georgia, "Times New Roman", serif; text-transform: uppercase; font-size: 12px; letter-spacing: .2em; color: #77766f; text-align: center; }
+.bildcell img { width: 100% !important; max-width: 600px !important; height: auto !important; display: block; }
+.tredjecell img { width: 100% !important; max-width: 200px !important; height: auto !important; display: block; }
+.halvcell img { width: 100% !important; max-width: 300px !important; height: auto !important; display: block; }
+.preheader { display: none !important; visibility: hidden; mso-hide: all; font-size: 1px; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; }
+
+@media only screen and (max-width: 620px) {
+  .ram { width: 100% !important; }
+  .txt { padding-left: 28px !important; padding-right: 28px !important; }
+  .huvudrubrik, .huvudrubrik h1 { font-size: 22px !important; }
+  .mellanrubrik, .mellanrubrik h2 { font-size: 18px !important; }
+  .gavokort { padding-left: 24px !important; padding-right: 24px !important; }
+  .txt-kort { padding-left: 16px !important; padding-right: 16px !important; }
+  .helbild { width: 100% !important; }
+}
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#edebde;">
+<span class="preheader">*|MC_PREVIEW_TEXT|*</span>
+<center>
+<table role="presentation" id="bodyTable" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#edebde;">
+<tr><td align="center" valign="top">
+<table role="presentation" class="ram" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;background-color:#edebde;">
+
+  <!-- Huvud: loggan i mitten och Book till höger (hennes val) -->
+  <tr><td style="padding:30px 28px 28px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td width="33%">&nbsp;</td>
+      <td width="34%" align="center" valign="middle"><a href="https://www.hallfjallet.se/"><img mc:edit="logga" src="https://www.hallfjallet.se/assets/img/hallfjallet-logo.png" width="96" alt="Hållfjället" style="width:96px;max-width:96px;margin:0 auto;"></a></td>
+      <td width="33%" align="right" valign="middle" class="bokalank-huvud"><a href="https://online.bookvisit.com/package?channelid=b6e866a4-7126-457c-83b1-7e566d886ac0&amp;langid=2">Book</a></td>
+    </tr></table>
+  </td></tr>
+
+  <!-- Toppbild: det första man ser -->
+  <tr><td class="bildcell" align="center" style="padding:0;font-size:0;line-height:0;">
+    <img mc:edit="toppbild" class="helbild" src="https://www.hallfjallet.se/nyhetsbrev/vinter-2027/topp.jpg" width="600" alt="A frozen lake below snow-covered forest" style="width:600px;max-width:100%;">
+  </td></tr>
+
+  <!-- Liten rad ovanför rubriken -->
+  <tr><td class="txt" align="center" style="padding:48px 60px 18px;">
+    <div class="radovan" mc:edit="radovan">Stories from the mountain</div>
+  </td></tr>
+
+  <!-- Rubrik och ingress -->
+  <tr><td class="txt" align="center" style="padding:0 60px;">
+    <div class="huvudrubrik" mc:edit="rubrik"><h1>Frozen, yet alive</h1></div>
+  </td></tr>
+  <tr><td class="txt brodtext" align="center" style="padding:30px 60px 0;">
+    <div mc:edit="ingress">
+        <p>Winter brings a different rhythm to life in the mountains. Beneath the snow and frost, nature holds on to the promise of another season.</p>
+        <p>Down in our kitchen garden in Ottsjö, kale, spinach and winter cress were still growing well into November, even as temperatures dropped to minus sixteen. There is something rather wonderful about how much life can be found in a seemingly frozen landscape.</p>
+    </div>
+  </td></tr>
+
+  <!-- Avsnitt: Bild -->
+  <tr mc:repeatable="avsnitt" mc:variant="Bild">
+    <td class="bildcell" align="center" style="padding:44px 0 8px;font-size:0;line-height:0;">
+      <img mc:edit="bild" class="helbild" src="https://www.hallfjallet.se/nyhetsbrev/vinter-2027/tradgard.jpg" width="600" alt="Kale and cabbage in the kitchen garden in Ottsjö" style="width:600px;max-width:100%;">
+    </td>
+  </tr>
+  <!-- Avsnitt: Text (utan rubrik) -->
+  <tr mc:repeatable="avsnitt" mc:variant="Text">
+    <td class="txt brodtext" align="center" style="padding:36px 60px 10px;">
+      <div mc:edit="text_fri">
+        <p>The garden now rests beneath a blanket of snow, while the flavours of summer and autumn live on in our winter pantry.</p>
+        <p>Up at Hållfjället, we are preparing for another season of snowy adventures, fireside conversations, the warmth of the wood-fired oven and long evenings around the table.</p>
+        <p>We reopen on the first weekend of January and look forward to welcoming you back to our little house in the mountains.</p>
+      </div>
+    </td>
+  </tr>
+  <!-- Avsnitt: Streck -->
+  <tr mc:repeatable="avsnitt" mc:variant="Streck">
+    <td align="center" style="padding:40px 0 34px;">
+      <table role="presentation" width="120" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #c9c6b9;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+    </td>
+  </tr>
+  <!-- Avsnitt: Bild -->
+  <tr mc:repeatable="avsnitt" mc:variant="Bild">
+    <td class="bildcell" align="center" style="padding:0 0 8px;font-size:0;line-height:0;">
+      <img mc:edit="bild2" class="helbild" src="https://www.hallfjallet.se/nyhetsbrev/vinter-2027/gava.jpg" width="600" alt="A skier crossing a snowy mountain landscape" style="width:600px;max-width:100%;">
+    </td>
+  </tr>
+  <!-- Avsnitt: Gåva (ett erbjudande som en liten gåva: tunn ram, koden som en etikett, ingen reaknapp) -->
+  <tr mc:repeatable="avsnitt" mc:variant="Gåva">
+    <td class="txt-kort" align="center" style="padding:40px 40px 10px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #cfccbf;background-color:#f3f1e7;">
+        <tr><td class="gavokort" align="center" style="padding:44px 48px 40px;">
+          <div class="mellanrubrik" mc:edit="gava_rubrik"><h2>A little winter gift</h2></div>
+          <div class="brodtext" mc:edit="gava_text" style="padding-top:18px;">
+        <p>There is something rather special about January in the mountains. Crisp winter days, soft blue light and skies filled with stars. Long hours spent on skis, followed by a warm sauna, a good dinner and perhaps a cocktail in the loft as the northern lights dance across the sky outside.</p>
+        <p>To celebrate the beginning of a new season, we are offering 15% off winter stays at Hållfjället.</p>
+        <p>Simply use the code FIRSTSNOW when making your reservation. The offer applies to stays taking place up to and including 7 February 2027.</p>
+        <p>Perhaps a Christmas gift for someone dear to you, or a little something for yourself.</p>
+          </div>
+          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:6px auto 0;">
+            <tr><td align="center" class="kodetikett" style="padding-bottom:10px;">Your code</td></tr>
+            <tr><td align="center" style="border-top:1px solid #434341;border-bottom:1px solid #434341;padding:13px 22px 12px 28px;">
+              <div class="kod" mc:edit="gava_kod">FIRSTSNOW</div>
+            </td></tr>
+          </table>
+          <div class="bokalank" mc:edit="gava_lank" style="padding-top:34px;"><a href="https://online.bookvisit.com/package?channelid=b6e866a4-7126-457c-83b1-7e566d886ac0&amp;langid=2&amp;promocode=FIRSTSNOW">Book your winter stay&nbsp;&rarr;</a></div>
+        </td></tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Avsnitt: Streck -->
+  <tr mc:repeatable="avsnitt" mc:variant="Streck">
+    <td align="center" style="padding:40px 0 34px;">
+      <table role="presentation" width="120" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #c9c6b9;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+    </td>
+  </tr>
+  <!-- Avsnitt: Bild -->
+  <tr mc:repeatable="avsnitt" mc:variant="Bild">
+    <td class="bildcell" align="center" style="padding:0 0 8px;font-size:0;line-height:0;">
+      <img mc:edit="bild3" class="helbild" src="https://www.hallfjallet.se/nyhetsbrev/vinter-2027/lunch.jpg" width="600" alt="A table by the window set for lunch" style="width:600px;max-width:100%;">
+    </td>
+  </tr>
+  <!-- Avsnitt: Evenemang (datumrad, rubrik, text, praktiska uppgifter och en länk) -->
+  <tr mc:repeatable="avsnitt" mc:variant="Evenemang">
+    <td class="txt" align="center" style="padding:40px 60px 10px;">
+      <div class="datumrad" mc:edit="evenemang_datum">Saturday, 16 January</div>
+      <div class="mellanrubrik" mc:edit="evenemang_rubrik" style="padding-top:12px;"><h2>The Long Winter Lunch</h2></div>
+      <div class="brodtext" mc:edit="evenemang_text" style="padding-top:18px;">
+        <p>We have a particular fondness for long lunches. The kind where nobody is in a hurry, conversations wander freely and lunch gently drifts into the late afternoon.</p>
+        <p>On Saturday, 16 January, we invite you to join us for just such an occasion at Hållfjället.</p>
+        <p>A five-course menu in true Hållfjället spirit, drawing on the flavours of the mountains, forests and lakes, our own kitchen garden and the ingredients we have carefully preserved throughout the year.</p>
+        <p>The day begins with a shared snowmobile journey from Ottsjö, taking you through the winter landscape to our table in the mountains.</p>
+      </div>
+      <div class="fakta" mc:edit="evenemang_fakta" style="padding:2px 10px 0;">SEK 1,790 per person, including a five-course lunch and shared return snowmobile transport from Ottsjö.<br>Reservations are made by email at <a href="mailto:info@hallfjallet.se" style="color:#5d5c57;">info@hallfjallet.se</a>.</div>
+      <div class="bokalank" mc:edit="evenemang_lank" style="padding-top:30px;"><a href="mailto:info@hallfjallet.se?subject=The%20Long%20Winter%20Lunch%20%E2%80%93%2016%20January">Reserve your place at the table&nbsp;&rarr;</a></div>
+    </td>
+  </tr>
+  <!-- Avsnitt: Streck -->
+  <tr mc:repeatable="avsnitt" mc:variant="Streck">
+    <td align="center" style="padding:40px 0 34px;">
+      <table role="presentation" width="120" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #c9c6b9;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+    </td>
+  </tr>
+  <!-- Personlig hälsning -->
+  <tr><td class="txt" align="center" style="padding:0 60px 30px;">
+    <div class="brodtext" mc:edit="halsning"><p>Until then, we wish you a wonderful Christmas filled with good things and a very happy New Year.</p><p style="margin:0 0 10px;">See you in the mountains.</p></div>
+    <div class="smarubrik" mc:edit="avsandare">Linda, Rodrigo &amp; all of us at Hållfjället</div>
+    <div class="slutrad" mc:edit="slutrad" style="padding-top:28px;">Find your place in the mountains.</div>
+  </td></tr>
+
+  <!-- Avslutning: tre bilder bredvid varandra (hennes val i stället för ett bildspel) -->
+  <tr mc:repeatable="slut" mc:variant="Tre bilder">
+    <td style="padding:24px 0 44px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td class="tredjecell" width="33%" valign="top" style="font-size:0;line-height:0;padding-right:6px;"><img mc:edit="slutbild1" src="https://www.hallfjallet.se/nyhetsbrev/vinter-2027/tre-1.jpg" width="196" alt="The snowmobile journey up through the winter landscape" style="width:196px;max-width:100%;"></td>
+        <td class="tredjecell" width="33%" valign="top" style="font-size:0;line-height:0;padding:0 3px;"><img mc:edit="slutbild2" src="https://www.hallfjallet.se/nyhetsbrev/vinter-2027/tre-2.jpg" width="196" alt="Jars and copper pots in the winter pantry" style="width:196px;max-width:100%;"></td>
+        <td class="tredjecell" width="33%" valign="top" style="font-size:0;line-height:0;padding-left:6px;"><img mc:edit="slutbild3" src="https://www.hallfjallet.se/nyhetsbrev/vinter-2027/tre-3.jpg" width="196" alt="A cocktail and a game of chess in the loft" style="width:196px;max-width:100%;"></td>
+      </tr></table>
+    </td>
+  </tr>
+
+  <!-- Sidfot -->
+  <tr><td align="center" style="padding:10px 40px 60px;">
+    <img src="https://www.hallfjallet.se/assets/img/hallfjallet-logo.png" width="64" alt="Hållfjället" style="width:64px;margin:0 auto 26px;opacity:.85;">
+    <div class="fotlankar" mc:edit="fotlankar">
+      <a href="https://www.hallfjallet.se/en/">Website</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://www.hallfjallet.se/sv/">Svenska</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="https://instagram.com/hallfjallet_1943">Instagram</a>
+    </div>
+    <div class="fottext" style="padding-top:16px;">
+      *|LIST:ADDRESSLINE|*<br>
+      <a href="*|ARCHIVE|*">View in browser</a> · <a href="*|UPDATE_PROFILE|*">Update preferences</a> · <a href="*|UNSUB|*">Unsubscribe</a>
+      *|IF:REWARDS|*<br><br>*|HTML:REWARDS|**|END:IF|*
+    </div>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</center>
+</body>
+</html>
