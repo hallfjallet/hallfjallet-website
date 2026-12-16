@@ -8,6 +8,13 @@
   void getComputedStyle(rot).color;
   window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { rot.classList.remove('laddar'); }); });
 
+  /* ---------- Aktuellt: dölj arrangemang som har passerat (data-slut = sista dagen) ---------- */
+  (function () {
+    var d = new Date(), idag = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    [].forEach.call(document.querySelectorAll('[data-slut]'), function (el) { if (el.getAttribute('data-slut') < idag) el.classList.add('passerat'); });
+    [].forEach.call(document.querySelectorAll('.aktuellt'), function (s) { if (!s.querySelector('article:not(.passerat)')) s.classList.add('tom'); });
+  })();
+
   /* ---------- Bildspelet ---------- */
   var bilder = [].slice.call(document.querySelectorAll('.bildspel img'));
   var nu = 0;

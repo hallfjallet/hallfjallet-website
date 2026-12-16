@@ -441,3 +441,31 @@ a.epost { text-decoration: underline; text-underline-offset: 3px; text-decoratio
 .utmarkelser li { font-family: var(--rubrik); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; }
 .utmarkelser li span { display: block; font-family: var(--brod); text-transform: none; letter-spacing: .015em; font-size: 14px; opacity: .75; }
 
+
+/* ---------- Aktuellt: tillfälliga arrangemang (december 2026) ----------
+   Överst på Dagar på fjället / Activities. Varje arrangemang har data-slut="ÅÅÅÅ-MM-DD" och döljs av hf.js dagen efter. */
+.uppslag-datum { margin: 0 0 14px; font-family: var(--rubrik); font-size: 13px; letter-spacing: .18em; text-transform: uppercase; opacity: .75; }
+.uppslag-fakta { margin: 6px auto 0; max-width: 440px; font-size: 14px; line-height: 1.6; opacity: .85; }
+.aktuellt .uppslag-cta { margin-top: 22px; }
+.aktuellt + .sasong { border-top: 1px solid rgba(67,67,65,.12); }
+.aktuellt { scroll-margin-top: 70px; }
+@media (max-width: 800px) { .aktuellt { scroll-margin-top: 40px; } .aktuellt .sasong { padding-top: 90px; } }
+[data-slut].passerat, .aktuellt.tom { display: none !important; }
+/* Förslag A: en diskret rad längst ner på bildspelet, ovanför pilen */
+.hero-aktuellt { position: absolute; left: 50%; bottom: 86px; transform: translateX(-50%); z-index: 6; white-space: nowrap;
+  font-family: var(--rubrik); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--text);
+  opacity: 0; animation: hero-pil-in 1.4s ease 2.2s forwards; }
+.ljus-logga .hero-aktuellt { color: var(--gra); text-shadow: 0 0 14px rgba(20,18,15,.7); }
+.hero-aktuellt i { font-style: normal; margin: 0 .7em; opacity: .6; }
+.hero:not(.redo) .hero-aktuellt { animation-play-state: paused; }
+@media (hover: hover) { .hero-aktuellt:hover { opacity: .65 !important; } }
+/* Förslag B: en rad i Boka-avsnittet, under öppettiderna */
+.aktuellt-rad { margin: -16px 0 34px; font-family: var(--rubrik); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.aktuellt-rad a { border-bottom: 1px solid rgba(67,67,65,.35); padding-bottom: 3px; }
+.aktuellt-rad span { opacity: .6; margin-right: .9em; }
+.aktuellt-rad i { font-style: normal; margin: 0 .6em; opacity: .5; }
+@media (max-width: 800px) {
+  .hero-aktuellt { bottom: 84px; font-size: 11px; letter-spacing: .16em; }
+  .aktuellt-rad span { display: block; margin: 0 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-aktuellt { animation: none; opacity: 1; } }
