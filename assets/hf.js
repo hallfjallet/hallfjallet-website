@@ -31,12 +31,16 @@
   function bildAr(img, nyckel) { return !!img && img.getAttribute('data-ljus-' + nyckel) === '1'; }
   function aktuellLjus() { return bildAr(bilder[nu], smal.matches ? 'm' : 'd'); }
 
+  // Raden om Aktuellt längst ner på bildspelet: ljus som standard, mörk på bilder som är ljusa nertill (data-rad="0")
+  var heroYta = document.querySelector('.hero');
+  function radTon() { if (heroYta && bilder[nu]) heroYta.classList.toggle('mork-rad', bilder[nu].getAttribute('data-rad') === '0'); }
   function visa(i) {
     var forra = bilder[nu];
     nu = i;
     bilder.forEach(function (b) { if (b !== forra) b.className = ''; });
     forra.className = 'under';
     bilder[nu].className = 'synlig';
+    radTon();
     ladda(bilder[(nu + 1) % bilder.length]);
     farg();
   }
