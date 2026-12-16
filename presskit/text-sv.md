@@ -218,7 +218,7 @@ Kurerad av sommelier och vinskribent Linda Pérez i samarbete med sommelier Pern
 
 **Vintersäsongen 2027**
 
-6 januari – 10 april.
+8 januari – 10 april.
 
 Öppet torsdag till söndag samt även onsdagar under mars och april.
 

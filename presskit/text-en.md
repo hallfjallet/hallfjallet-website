@@ -218,7 +218,7 @@ Curated by sommelier and wine writer Linda Pérez, in collaboration with sommeli
 
 **Winter season 2027**
 
-6 January – 10 April.
+8 January – 10 April.
 
 Open Thursday to Sunday in January and February, and Wednesday to Sunday in March and April.
 
