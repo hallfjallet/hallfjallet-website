@@ -451,6 +451,8 @@ a.epost { text-decoration: underline; text-underline-offset: 3px; text-decoratio
 .aktuellt { scroll-margin-top: 70px; }
 @media (max-width: 800px) { .aktuellt { scroll-margin-top: 40px; } .aktuellt .sasong { padding-top: 90px; } }
 [data-slut].passerat, .aktuellt.tom { display: none !important; }
+/* Flera rader om aktuella arrangemang i bildspelet: bara den första som inte har passerat syns */
+.hero-aktuellt:not(.passerat) ~ .hero-aktuellt { display: none; }
 /* Aktuellt: en diskret rad längst ner på bildspelet, ovanför pilen (hennes val) */
 .hero-aktuellt { position: absolute; left: 50%; bottom: 86px; transform: translateX(-50%); z-index: 6; white-space: nowrap;
   font-family: var(--rubrik); font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
