@@ -164,7 +164,7 @@ En tidig morgon, långt innan fjället riktigt har vaknat. Hundarna är ivriga, 
 
 Gold Star – Best Newcomer, Sverige
 
-Silver Star – Best Newcomer, internationella finalen
+Silver Star – Best Newcomer, världsfinalen
 
 ### Falstaff
 
